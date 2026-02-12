@@ -1,0 +1,42 @@
+Pada soal nomor 1 terdapat beberapa permasalahan dalam web pendaftaran. permasalahannya sebagai berikut :
+
+1. Ada peserta yang panik karena halaman sempat loading lama, lalu menekan tombol Daftar berkali-kali
+yang mengakibatkan data masuk lebih dari sekali.
+2. Ada yang mengisi asal: nama “.”, email “aaa”, atau bahkan mengosongkan form mengakibatkan data berantakan.
+3. Di akhir hari, beberapa kelas yang kuotanya 25 orang ternyata terisi 30+ karena sistem tetap menerima pendaftaran.
+4. Saat panitia mau rekap, muncul pertanyaan: “Kalau data dobel dan data tidak valid begini, mana yang dianggap resmi?”
+
+Dari masalah yang terjadi saya dapat menyimpulkan beberapa hal yaitu : 
+
+1. Duplikasi data akibat multiple request
+Ketika halaman mengalami loading yang lama, peserta menekan tombol Daftar berkali-kali.
+Karena sistem tidak melakukan pembatasan atau pengecekan request ganda, sistem menerima dan menyimpan data yang sama lebih dari satu kali.
+
+2. Tidak adanya validasi data
+Backend tetap menerima data meskipun isian tidak sesuai aturan, seperti email dengan format tidak valid,
+field berisi karakter tidak bermakna, atau bahkan form yang dikosongkan. Hal ini menunjukkan bahwa validasi
+tidak diterapkan sama sekali, sehingga integritas data tidak terjaga.
+
+3. Kontrol kuota kelas tidak diterapkan
+Sistem tetap menyimpan data pendaftaran meskipun kuota kelas telah penuh. Hal ini terjadi karena backend tidak melakukan
+pengecekan kuota secara real-time sebelum menyimpan data ke database.
+
+4. Data tidak dapat dijadikan acuan resmi
+Akibat adanya data ganda dan data tidak valid, sistem tidak mampu menghasilkan data yang konsisten dan dapat dipercaya,
+sehingga menyulitkan proses rekap dan penentuan data pendaftaran yang sah.
+
+Saya sebagai orang yang akan memperbaiki permasalahan ini dengan waktu yang terbatas akan memprioritaskan 
+perbaikan pada validasi dan kontrol data pendaftaran, dengan alasan akar semua permasalahan muncul dari data inputan user tidak ada aturan
+yang mengatur, menyebabkan user bisa dengan asal memasukan data, hal ini dapat mengakibatkan rekap tidak dapat dipercaya. perbaikan pada validasi dan kontrol data pendaftaran
+memiliki dampak paling luas seperti :
+
+1. Bisa mencegah duplikasi
+2. Bisa menolak input tidak valid
+3. Bisa menghentikan pendaftaran jika kuota penuh
+
+Perbaikan yang akan dilakukan meliputi:
+
+1. Menerapkan validasi input di backend dan frontend, seperti validasi format email, kewajiban pengisian field, serta pembatasan panjang dan tipe data.
+2. Menetapkan constraint pada database dan pengecekan data untuk mencegah data ganda.
+3. Mengontrol kuota kelas dengan pengecekan jumlah pendaftar sebelum proses penyimpanan data.
+4. Mencegah multiple submit dengan mekanisme token pada request pendaftaran.
